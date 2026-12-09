@@ -37,6 +37,11 @@ jobs:
         run: npm run typecheck -w apps/web
         continue-on-error: true
 
+      - name: Build paquetes compartidos
+        run: |
+          npm run build --workspace=@sdoc/types
+          npm run build --workspace=@sdoc/format
+
       - name: Build
         run: npm run build -w apps/web
         env:

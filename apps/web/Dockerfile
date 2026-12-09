@@ -24,6 +24,8 @@ FROM nginxinc/nginx-unprivileged:alpine AS runtime
 COPY --from=builder /app/apps/web/dist /usr/share/nginx/html
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
 
+USER 101
+
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s \

@@ -209,12 +209,13 @@ export default function DocumentEditorPage() {
         const { parseSdoc } = await import("@sdoc/format");
         parsedSdoc = await parseSdoc(new Uint8Array(buf));
         const tiptap = sdocDocumentToTiptap(parsedSdoc.document);
-        newDoc = await documentsApi.create({
+        const created: NonNullable<Awaited<ReturnType<typeof documentsApi.importSdocFile>>> = await documentsApi.create({
           title: parsedSdoc.manifest.title || "Importado desde .sdoc",
           description: parsedSdoc.manifest.description,
           language: parsedSdoc.manifest.meta?.language ?? "es",
         });
-        await documentsApi.update(newDoc.id, tiptap);
+        await documentsApi.update(created.id, tiptap);
+        newDoc = created;
       } else {
         // Parsear aparte solo para extraer el crdtState (si existe)
         try {
