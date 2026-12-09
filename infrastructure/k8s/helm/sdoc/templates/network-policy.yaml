@@ -86,6 +86,6 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: ingress-nginx
       ports:
-        - port: 80
+        - port: 8080
           protocol: TCP
 {{- end }}

@@ -55,7 +55,6 @@ jobs:
   backend-java:
     name: Backend Java (Gradle build)
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('**/build.gradle.kts') != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,7 +78,6 @@ jobs:
   backend-python:
     name: Render service (Python)
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('services/render-service/requirements.txt') != '' }}
     steps:
       - uses: actions/checkout@v4
 
