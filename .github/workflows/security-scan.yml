@@ -10,25 +10,37 @@ on:
 
 jobs:
   trivy-scan:
-    name: Trivy — vulnerabilidades de imágenes
+    name: Trivy — vulnerabilidades y configuración
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
 
     strategy:
+      fail-fast: false
       matrix:
-        service:
-          - document-service
-          - auth-service
-          - api-gateway
-          - render-service
-          - web
+        include:
+          - service: document-service
+            path: services/document-service
+          - service: auth-service
+            path: services/auth-service
+          - service: api-gateway
+            path: services/api-gateway
+          - service: render-service
+            path: services/render-service
+          - service: web
+            path: apps/web
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Escanear imagen ${{ matrix.service }}
-        uses: aquasecurity/trivy-action@master
+      - name: Escanear ${{ matrix.service }}
+        # Las imágenes en GHCR solo existen tras un release (tag v*); se escanea el código fuente y el Dockerfile.
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/sdoc-${{ matrix.service }}:latest
+          scan-type: fs
+          scan-ref: ${{ matrix.path }}
+          scanners: vuln,misconfig
           format: sarif
           output: trivy-${{ matrix.service }}.sarif
           severity: CRITICAL,HIGH
@@ -37,7 +49,7 @@ jobs:
 
       - name: Subir resultados a GitHub Security
         uses: github/codeql-action/upload-sarif@v3
-        if: always()
+        if: always() && hashFiles(format('trivy-{0}.sarif', matrix.service)) != ''
         with:
           sarif_file: trivy-${{ matrix.service }}.sarif
           category: trivy-${{ matrix.service }}
