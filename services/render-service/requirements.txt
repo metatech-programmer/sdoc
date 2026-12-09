@@ -3,13 +3,13 @@ uvicorn[standard]==0.30.1
 celery[redis]==5.4.0
 redis==5.0.6
 httpx==0.27.0
-python-multipart==0.0.9
+python-multipart==0.0.30
 minio==7.2.7
-weasyprint==62.3
+weasyprint==70.0
 python-docx==1.1.2
-Pillow==10.3.0
+Pillow==13.0.0
 beautifulsoup4==4.12.3
-lxml==5.2.2
+lxml==6.1.0
 markdown==3.6
 pygments==2.18.0
 pydantic==2.7.3
@@ -21,3 +21,4 @@ prometheus-fastapi-instrumentator==7.0.0
 confluent-kafka==2.4.0
 tenacity==8.4.1
 structlog==24.2.0
+setuptools==80.9.0  # pkg_resources (requerido por opentelemetry-instrumentation 0.46b0)

@@ -8,7 +8,7 @@ import { useLocaleStore } from "../lib/i18n";
 import { AppShell } from "../components/AppShell/AppShell";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
-import { Plus, Search, File, Users, Sparkles } from "../components/ui/Icon";
+import { Plus, Search, File, Sparkles } from "../components/ui/Icon";
 import { toast } from "../components/ui/Toast";
 import type { Document } from "@sdoc/types";
 import styles from "./DashboardPage.module.css";

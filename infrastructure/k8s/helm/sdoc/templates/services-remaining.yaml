@@ -441,7 +441,7 @@ spec:
           image: {{ .Values.global.registry }}-web:{{ .Values.global.imageTag }}
           imagePullPolicy: {{ .Values.global.imagePullPolicy }}
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               name: http
           resources:
             {{- toYaml .Values.services.web.resources | nindent 12 }}
