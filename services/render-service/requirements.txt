@@ -21,3 +21,4 @@ prometheus-fastapi-instrumentator==7.0.0
 confluent-kafka==2.4.0
 tenacity==8.4.1
 structlog==24.2.0
+setuptools==80.9.0  # pkg_resources (requerido por opentelemetry-instrumentation 0.46b0)
